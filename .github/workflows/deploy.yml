@@ -31,14 +31,15 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
+      # 移到 install 前面！
       - name: Install Rust toolchain
         run: |
           rustup toolchain install 1.95.0 --profile minimal
           rustup target add wasm32-wasip1
           rustup component add rust-src
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Build WebAssembly core
         run: pnpm run build:wasm
@@ -67,15 +68,15 @@ jobs:
           with:
             node-version: 24
             cache: pnpm
-  
-        - name: Install dependencies
-          run: pnpm install --frozen-lockfile
-  
+
         - name: Install Rust toolchain
           run: |
             rustup toolchain install 1.95.0 --profile minimal
             rustup target add wasm32-wasip1
             rustup component add rust-src
+  
+        - name: Install dependencies
+          run: pnpm install --frozen-lockfile
   
         - name: Build WebAssembly core
           run: pnpm run build:wasm
