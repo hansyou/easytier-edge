@@ -35,7 +35,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Rust toolchain
-        run: rustup toolchain install 1.95.0 --profile minimal --target wasm32-unknown-unknown
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup target add wasm32-wasip1
+          rustup component add rust-src
 
       - name: Build WebAssembly core
         run: pnpm run build:wasm
@@ -69,7 +72,10 @@ jobs:
           run: pnpm install --frozen-lockfile
   
         - name: Install Rust toolchain
-          run: rustup toolchain install 1.95.0 --profile minimal --target wasm32-unknown-unknown
+          run: |
+            rustup toolchain install 1.95.0 --profile minimal
+            rustup target add wasm32-wasip1
+            rustup component add rust-src
   
         - name: Build WebAssembly core
           run: pnpm run build:wasm
@@ -80,10 +86,6 @@ jobs:
             apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
             accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
             command: deploy
-            secrets: |
-              EASYTIER_NETWORKS
-              LOCAL_PRIVATE_KEY
-              LOCAL_PUBLIC_KEY
           env:
             EASYTIER_NETWORKS: ${{ secrets.EASYTIER_NETWORKS }}
             LOCAL_PRIVATE_KEY: ${{ secrets.LOCAL_PRIVATE_KEY }}
